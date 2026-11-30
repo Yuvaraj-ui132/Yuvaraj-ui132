@@ -34,7 +34,7 @@ Full-stack DSA practice platform pairing an in-browser Monaco IDE with a sandbox
 
 - **Practice & execution:** Curated bank of `174` coding problems across `13` DSA topics supporting `5` languages (`C`, `C++17`, `Java`, `Python 3`, `JavaScript`) through Judge0 CE with synchronous sample runs and asynchronous `HTTP 202` hidden-test evaluation.
 - **Durable queue & auth:** Dual-mode worker queue (`asyncio.Queue` or PostgreSQL `FOR UPDATE SKIP LOCKED` with leases and orphan recovery), Firebase ID token verification, and `10` req/`60s` per-user token-bucket rate limiting.
-- **Tests & CI:** `245` backend pytest cases collected across `14` modules (`5` frontend JS test scripts) plus Ruff linting, `pip-audit`, and Docker build checks in GitHub Actions.
+- **Tests & CI:** `169` backend pytest functions across `14` modules (`5` frontend JS test scripts) plus Ruff linting, `pip-audit`, and Docker build checks in GitHub Actions.
 
 **Stack:** `Python` · `FastAPI` · `PostgreSQL` · `Firestore` · `Firebase Auth` · `Judge0 CE` · `Pytest` · `Docker` · `GitHub Actions`
 
