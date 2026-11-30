@@ -23,7 +23,7 @@ Self-healing webhook gateway that verifies raw-body HMAC signatures, quarantines
 
 - **Ingest, dedup & SSRF defense:** Raw-body `HMAC-SHA256` verification (`crypto.timingSafeEqual`), timestamp replay guard, MongoDB compound unique deduplication (`E11000`), BullMQ exponential-backoff retries (`5` attempts), worker reconciliation, and connect-time `undici` DNS pinning with 3xx redirect blocking.
 - **Quarantine & schema repair:** Ajv Draft-07 validation isolates schema mismatches into `quarantined`, builds value-free structural diffs (plus optional redacted Gemini synthesis), replays candidates across up to `1,000` quarantined events, and promotes fixes in a MongoDB transaction.
-- **Verified checks:** `374` Vitest tests (`34` files) passing locally; `7/7` Docker chaos scenarios passing on commit `dc1bf74` and `7,045/7,045` events delivered (`0` dead) up to `100` RPS on commit `f1a215d`.
+- **Verified checks:** `381` Vitest tests (`34` files) passing locally; `7/7` Docker chaos scenarios passing on commit `dc1bf74` and `7,045/7,045` events delivered (`0` dead) up to `100` RPS on commit `f1a215d`.
 
 **Stack:** `Node.js` · `Express 5` · `MongoDB` · `Redis` · `BullMQ` · `Ajv` · `Undici` · `React 18` · `Vitest` · `Docker`
 
