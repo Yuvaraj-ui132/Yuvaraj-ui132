@@ -176,6 +176,17 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 - **Durable PostgreSQL queue:** supports in-memory `asyncio` workers or persistent PostgreSQL queueing using `FOR UPDATE SKIP LOCKED`, lease heartbeats, and crashed-worker orphan recovery
 - **Security and quality:** server-side Firebase ID-token verification, token-bucket rate limiting (`10/min`), **169 pytest tests** across 14 modules (including PostgreSQL integration), Ruff linting, Docker Compose, and GitHub Actions CI
 
+**Skills used:**
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+[![Firebase Auth](https://img.shields.io/badge/Firebase_Auth-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+[![Judge0 CE](https://img.shields.io/badge/Judge0_CE-4F46E5?style=flat-square)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+[![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+[![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
+
 <details>
 <summary><b>How a submission flows</b></summary>
 
@@ -185,8 +196,6 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 4. Client polls `GET /api/submissions/{job_id}` and updates progress metrics
 
 </details>
-
-`Python` `FastAPI` `PostgreSQL` `Firebase Auth` `Judge0 CE` `Docker` `GitHub Actions` `Vanilla JS`
 
 ---
 
@@ -203,6 +212,16 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 - **Hybrid RAG with factual grounding:** routes queries concurrently between **pgvector** cosine search (768-dim Gemini embeddings) and **Tavily** live web research (5s timeout fallback), then deterministically re-inserts verified database fees, coordinates, and durations
 - **Security, sync and quality:** Firestore real-time trip/budget/wishlist sync, server-side Firebase auth, PostgreSQL row-lock rate limiting (`20 req/min`), signed R8-minified APK (`v1.0.0`), and **102 backend tests**
 
+**Skills used:**
+[![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
+[![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
+[![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL_%2B_pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
+[![Tavily](https://img.shields.io/badge/Tavily-0EA5E9?style=flat-square)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
+[![Firestore](https://img.shields.io/badge/Firestore-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
+
 <details>
 <summary><b>How the AI guide grounds answers</b></summary>
 
@@ -211,8 +230,6 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 3. Prompts Gemini under strict grounding instructions, then overlays verified DB attributes before returning JSON
 
 </details>
-
-`Kotlin` `Jetpack Compose` `FastAPI` `PostgreSQL + pgvector` `Google Gemini` `Tavily` `Firestore` `Vercel`
 
 ---
 
@@ -230,6 +247,16 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 - **Interactive Attack Lab and Cockpit:** Starlette ASGI backend + SQLite + single-file HTML/CSS/JS dashboard simulating 12 real security failure modes (`unknown_challenge`, `too_slow`, `bad_certificate`, `bad_signature`, `revoked`, `in_use`, session hijack)
 - **Clean and tested:** **62 tests** (`38` unit/security tests in `test_car.py` + `24` ASGI end-to-end tests in `test_api.py`) passing in GitHub Actions CI with only 3 Python dependencies
 
+**Skills used:**
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/Yuvaraj-ui132/KeyCockpit)
+[![Starlette](https://img.shields.io/badge/Starlette-2F4F4F?style=flat-square&logo=python&logoColor=white)](https://github.com/Yuvaraj-ui132/KeyCockpit)
+[![Uvicorn](https://img.shields.io/badge/Uvicorn-2C3E50?style=flat-square)](https://github.com/Yuvaraj-ui132/KeyCockpit)
+[![Ed25519](https://img.shields.io/badge/Ed25519_Crypto-DC2626?style=flat-square)](https://github.com/Yuvaraj-ui132/KeyCockpit)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://github.com/Yuvaraj-ui132/KeyCockpit)
+[![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://github.com/Yuvaraj-ui132/KeyCockpit)
+[![pytest](https://img.shields.io/badge/pytest_%2F_unittest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://github.com/Yuvaraj-ui132/KeyCockpit)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/Yuvaraj-ui132/KeyCockpit)
+
 <details>
 <summary><b>How offline key verification works</b></summary>
 
@@ -238,8 +265,6 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 3. ECU verifies timing (<150ms), issuer signature, vehicle binding, validity window, monotonic revocation list, phone signature, role permissions, and active engine lock
 
 </details>
-
-`Python` `Starlette` `Uvicorn` `Ed25519` `SQLite` `Vanilla JS` `pytest / unittest` `GitHub Actions`
 
 ---
 
