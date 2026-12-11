@@ -6,9 +6,12 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Java](https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
@@ -18,9 +21,10 @@
 ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![JUnit 5](https://img.shields.io/badge/JUnit_5-25A162?style=flat-square&logo=junit5&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
@@ -52,13 +56,13 @@
 
 Hi, I'm Yuvaraj. I'm a final-year Information Science student in Belagavi focused on the parts of software that run behind the screen: async job queues, resilient APIs, databases, cryptographic verification, and automated tests that catch failures before users do.
 
-I build backend systems and applied-AI pipelines in **Python (FastAPI / Starlette)** and **Node.js (Express / BullMQ)** backed by **PostgreSQL (`pgvector`)**, **MongoDB**, and **Redis**, and ship them with integration suites, chaos tests, CI, and Docker.
+I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring Modulith)**, **Python (FastAPI / Starlette)**, and **Node.js (Express / BullMQ)** backed by **PostgreSQL (`pgvector`)**, **Apache Kafka**, **MongoDB**, and **Redis**, and ship them with integration suites, chaos tests, CI, and Docker.
 
 <div align="center">
 
-| 381 tests + 7/7 chaos | 169 tests | 102 tests | 62 security tests | 714 |
-|:---:|:---:|:---:|:---:|:---:|
-| Hookmend resilience suite | AlgoQuest API and DB tests | Belagavi RAG backend | KeyCockpit Ed25519 suite | automated tests shipped |
+| 59 unit + 10 IT suites | 381 tests + 7/7 chaos | 169 tests | 102 tests | 62 security tests | 773+ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| LedgerGuard ledger & AI suite | Hookmend resilience suite | AlgoQuest API and DB tests | Belagavi RAG backend | KeyCockpit Ed25519 suite | automated tests shipped |
 
 </div>
 
@@ -73,7 +77,49 @@ I build backend systems and applied-AI pipelines in **Python (FastAPI / Starlett
 
 ## 🚀 Featured Projects
 
-### 1. Hookmend: self-healing webhook gateway with chaos and SSRF hardening
+### 1. LedgerGuard: autonomous financial ledger, reconciliation and guardrailed AI ops
+
+[![Source Code](https://img.shields.io/badge/Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard)
+[![Architecture Guide](https://img.shields.io/badge/Architecture_Guide-4F46E5?style=for-the-badge&logo=readthedocs&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/ARCHITECTURE.md)
+[![AI Eval Scorecard](https://img.shields.io/badge/AI_Eval_25%2F25-16A34A?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/AI_EVAL_SCORECARD.md)
+[![Demo Runbook](https://img.shields.io/badge/Demo_Runbook-0284C7?style=for-the-badge&logo=swagger&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/DEMO_RUNBOOK.md)
+[![CI](https://github.com/Yuvaraj-ui132/Ledgerguard/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuvaraj-ui132/Ledgerguard/actions/workflows/ci.yml)
+
+**The problem:** payment ledgers break under floating-point drift, concurrent deadlock races, webhook retries, and unconstrained AI adjustments that can corrupt financial state. LedgerGuard enforces zero-sum double-entry invariants in PostgreSQL while gating reconciliation triage behind deterministic Java policy guardrails and Four-Eyes sign-off.
+
+**Skills and engineering built in LedgerGuard**
+- **Double-Entry Paise Core & Concurrency (Spring Modulith + PostgreSQL):** integer `BIGINT` paise accounting with deferred `CONSTRAINT TRIGGER` balance enforcement (`SUM(DEBIT) == SUM(CREDIT)`), ascending UUID `FOR UPDATE` locking (zero deadlocks across 100 concurrent threads), immutable contra-entry `REVERSAL` journals, and `Idempotency-Key` SHA-256 capture/drift protection (`409 Conflict`)
+- **Transactional Outbox & Kafka Relay (`FOR UPDATE SKIP LOCKED` + DLQ):** atomic DB outbox (`Propagation.MANDATORY`), exponential-backoff Kafka publishing (`acks=all`), idempotent inbox consumer deduplication, poison-pill isolation, and audited `ADMIN` dead-letter queue replay
+- **3-Pass Reconciliation & Guardrailed `pgvector` AI Triage (Spring AI + RAG):** deterministic exact, MDR+GST fee-tolerant, and fuzzy-narration settlement CSV matching (`5,000`-row cap, `file_sha256` dedup), PII-redacted `pgvector` HNSW cosine precedent retrieval, and post-model policy guardrails (`0.7000` confidence floor, variance cap, allowlisted accounts, ₹5,000 senior gate; **25/25 red-team cases contained**)
+- **Four-Eyes Governance, Audit Chain & Ops Console:** case/whitespace-normalized Maker-Checker segregation of duties (`422`), append-only SHA-256 hash-chained `audit_chain_events` with DB mutation trigger + `/verify-integrity`, OpenAPI 3 Swagger UI (`bearerAuth`), `X-Correlation-Id` RFC 9457 `ProblemDetail` tracing, Micrometer Prometheus telemetry, and a 4-tab zero-build **Ops & Audit Command Center UI**
+- **Tested, Documented & Containerized (`60` Commits):** **59 unit/WebMvc/Modulith tests** (`20` suites) + **10 Testcontainers (`pgvector` + Kafka) integration suites**, `ADR-0001`–`ADR-0005`, hardened multi-stage `Dockerfile` / Compose, `$0/month` Render + Neon + Upstash blueprint, and GitHub Actions CI
+
+**Skills used:**
+[![Java 21](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard)
+[![Spring Boot 3.4.13](https://img.shields.io/badge/Spring_Boot_3.4.13-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/pom.xml)
+[![Spring Modulith](https://img.shields.io/badge/Spring_Modulith-6DB33F?style=flat-square&logo=spring&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/ARCHITECTURE.md)
+[![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL_%2B_pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/tree/main/src/main/resources/db/migration)
+[![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/tree/main/src/main/java/com/ledgerguard/outbox)
+[![Spring AI](https://img.shields.io/badge/Spring_AI-6DB33F?style=flat-square&logo=spring&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/tree/main/src/main/java/com/ledgerguard/triage)
+[![OpenAPI 3](https://img.shields.io/badge/OpenAPI_3_Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/src/main/java/com/ledgerguard/shared/OpenApiConfig.java)
+[![Prometheus](https://img.shields.io/badge/Prometheus_Metrics-E6522C?style=flat-square&logo=prometheus&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/src/main/java/com/ledgerguard/shared/LedgerGuardMetrics.java)
+[![JUnit 5 + Testcontainers](https://img.shields.io/badge/JUnit_5_%2B_Testcontainers-25A162?style=flat-square&logo=junit5&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/tree/main/src/test/java/com/ledgerguard)
+[![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docker-compose.yml)
+
+<details>
+<summary><b>How LedgerGuard reconciles &amp; governs ledger adjustments</b></summary>
+
+1. Ingestion validates `Idempotency-Key` SHA-256 hashes and posts zero-sum `BIGINT` paise journals under ascending UUID row locks + deferred DB balance triggers
+2. `FOR UPDATE SKIP LOCKED` relay publishes `outbox_events` to Kafka (`acks=all`) while `DEAD_LETTER` events remain replayable by `ADMIN`
+3. Settlement CSV uploads run Pass 1 (exact), Pass 2 (MDR + GST fee tolerance), and Pass 3 (fuzzy narration window), classifying residual breaks
+4. Triage redacts PII, retrieves `pgvector` HNSW precedents, and runs 5 deterministic policy guardrails before allowing Maker submission
+5. A distinct Checker signs off (`OPS_CHECKER`), atomically posting the `ADJUSTMENT` journal and sealing every step in a SHA-256 hash-chained audit trail
+
+</details>
+
+---
+
+### 2. Hookmend: self-healing webhook gateway with chaos and SSRF hardening
 
 [![Source Code](https://img.shields.io/badge/Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend)
 [![Architecture Spec](https://img.shields.io/badge/Architecture_Spec-4F46E5?style=for-the-badge&logo=readthedocs&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend/blob/master/docs/SPEC.md)
@@ -116,7 +162,7 @@ I build backend systems and applied-AI pipelines in **Python (FastAPI / Starlett
 
 ---
 
-### 2. AlgoQuest: a DSA practice platform with its own async code judge
+### 3. AlgoQuest: a DSA practice platform with its own async code judge
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://algoquest-9aab0.web.app)
 [![Source Code](https://img.shields.io/badge/Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
@@ -144,7 +190,7 @@ I build backend systems and applied-AI pipelines in **Python (FastAPI / Starlett
 
 ---
 
-### 3. Belagavi Smart Tourism: Android app and PWA with a grounded RAG guide
+### 4. Belagavi Smart Tourism: Android app and PWA with a grounded RAG guide
 
 [![Live Web App](https://img.shields.io/badge/Live_Web_App-Open-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://belagavi-tourism-planner.web.app)
 [![Android APK](https://img.shields.io/badge/Android_APK-v1.0.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism/releases/tag/v1.0.0)
@@ -170,7 +216,7 @@ I build backend systems and applied-AI pipelines in **Python (FastAPI / Starlett
 
 ---
 
-### 4. KeyCockpit: offline digital car key and cryptographic attack simulator
+### 5. KeyCockpit: offline digital car key and cryptographic attack simulator
 
 [![Source Code](https://img.shields.io/badge/Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/KeyCockpit)
 [![Attack Lab Guide](https://img.shields.io/badge/Attack_Lab-12_Scenarios-DC2626?style=for-the-badge&logo=hackthebox&logoColor=white)](https://github.com/Yuvaraj-ui132/KeyCockpit#security-and-attack-lab)
@@ -202,12 +248,12 @@ I build backend systems and applied-AI pipelines in **Python (FastAPI / Starlett
 | Area | Technologies |
 |---|---|
 | **Languages** | Python, JavaScript, SQL, Kotlin, Java, C++, C |
-| **Backend and Queues** | FastAPI, Node.js, Express 5, Starlette, Flask, BullMQ, asyncio, REST APIs, SSE |
+| **Backend and Queues** | Spring Boot 3, Spring Modulith, Apache Kafka, FastAPI, Node.js, Express 5, Starlette, Flask, BullMQ, asyncio, REST APIs, SSE |
 | **Databases and Search** | PostgreSQL (`pgvector`), MongoDB (Replica Set / ChangeStreams), Redis, SQLite, Cloud Firestore |
-| **Security and Reliability** | `HMAC-SHA256`, `Ed25519`, Firebase Auth, Rate Limiting, SSRF DNS Pinning, Chaos and Load Testing |
-| **Applied AI** | RAG, Semantic Vector Search, Google Gemini (Structured Output), Zero-PII Prompt Redaction |
+| **Security and Reliability** | `HMAC-SHA256`, `Ed25519`, Four-Eyes RBAC, `Idempotency-Key`, SHA-256 Audit Chain, Firebase Auth, Rate Limiting, SSRF DNS Pinning, Chaos and Load Testing |
+| **Applied AI** | Spring AI, RAG, Semantic Vector Search, Policy Guardrails, Google Gemini (Structured Output), Zero-PII Prompt Redaction |
 | **Frontend and Mobile** | React 18, Vite, Android (Jetpack Compose / MVVM / Hilt), PWA, HTML/CSS |
-| **DevOps and Testing** | Docker and Compose, GitHub Actions CI, Pytest, Vitest, Git, Linux |
+| **DevOps and Testing** | Docker and Compose, GitHub Actions CI, JUnit 5, Testcontainers, Prometheus, Pytest, Vitest, Git, Linux |
 | **CS Core** | Data Structures and Algorithms, OOP, DBMS, Operating Systems, Computer Networks |
 
 <details>
@@ -233,6 +279,7 @@ I build backend systems and applied-AI pipelines in **Python (FastAPI / Starlett
 
 <br/>
 
+[![LedgerGuard](https://img.shields.io/badge/LedgerGuard-Repo-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard)
 [![Hookmend](https://img.shields.io/badge/Hookmend-Repo-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend)
 [![AlgoQuest Live](https://img.shields.io/badge/AlgoQuest-Live_App-2ea44f?style=flat-square&logo=googlechrome&logoColor=white)](https://algoquest-9aab0.web.app)
 [![Belagavi Live](https://img.shields.io/badge/Belagavi_Tourism-Live_App-2ea44f?style=flat-square&logo=googlechrome&logoColor=white)](https://belagavi-tourism-planner.web.app)
