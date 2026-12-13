@@ -60,18 +60,18 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 
 <div align="center">
 
-| 63 unit + 10 IT suites | 401 tests + 7/7 chaos | 169 tests | 102 tests | 62 security tests | 797+ |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| LedgerGuard ledger & AI suite | Hookmend resilience suite | AlgoQuest API and DB tests | Belagavi RAG backend | KeyCockpit Ed25519 suite | automated tests shipped |
+| 142 unit + 19 ITs (161 tests) | 401 tests + 7/7 chaos | 169 tests | 102 tests | 62 security tests |
+|:---:|:---:|:---:|:---:|:---:|
+| LedgerGuard ledger & AI suite | Hookmend resilience suite | AlgoQuest API and DB tests | Belagavi RAG backend | KeyCockpit Ed25519 suite |
 
 </div>
 
 | Engineering Focus | How I apply it |
 |---|---|
 | ⚙️ **Reliability and Queues** | durable job queues (`BullMQ`, PostgreSQL `FOR UPDATE SKIP LOCKED`), lease recovery, chaos testing |
-| 🔐 **Security and Defense** | timing-safe `HMAC-SHA256`, offline `Ed25519` certs, connect-time DNS pinning (`SSRF`), rate limits |
+| 🔐 **Security and Defense** | timing-safe `HMAC-SHA256`, keyed audit `HMAC-SHA256`, offline `Ed25519` certs, rate limits |
 | 🧪 **Testing and CI** | unit, ASGI/Express integration, and Docker fault-injection suites via GitHub Actions |
-| 🤖 **Applied AI** | hybrid RAG (`pgvector`), factual DB grounding, and zero-PII redacted LLM schema proposals |
+| 🤖 **Applied AI** | hybrid RAG (`pgvector`), factual DB grounding, and PII-redacted LLM triage & schema proposals |
 
 ---
 
@@ -88,15 +88,15 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 **The problem:** payment ledgers break under floating-point drift, concurrent deadlock races, webhook retries, and unconstrained AI adjustments that can corrupt financial state. LedgerGuard enforces zero-sum double-entry invariants in PostgreSQL while gating reconciliation triage behind deterministic Java policy guardrails and Four-Eyes governance.
 
 **Skills and engineering built in LedgerGuard**
-- **Double-Entry `BIGINT` (`paise`) Core & Concurrency:** integer minor-unit accounting in PostgreSQL 16 with deferred `CONSTRAINT TRIGGER` zero-sum invariants (`SUM(DEBIT) == SUM(CREDIT)`), canonical ascending UUID `FOR UPDATE` row locking (deadlock-free under 100 concurrent threads), immutable contra-entry `REVERSAL` journals, and SHA-256 payload-bound `Idempotency-Key` enforcement (`409 Conflict` on payload drift)
-- **Transactional Outbox (`SKIP LOCKED`) & DLQ Replay:** atomic DB outbox with `FOR UPDATE SKIP LOCKED` relay, Kafka (`acks=all`) publishing, idempotent inbox consumer deduplication, poison-pill isolation, and audited `ADMIN` dead-letter queue replay
-- **3-Pass CSV Reconciliation & PII-Redacted RAG Triage:** deterministic exact, MDR+GST fee-tolerant, and fuzzy-narration settlement CSV matching (`5,000`-row cap, `file_sha256` dedup, formula-injection protection blocking `=`, `+`, `@`, `\t`, `\r`), PII-redacted `pgvector` HNSW exception retrieval, and 5 post-model policy guardrails (**25/25 red-team cases contained**)
-- **Four-Eyes Maker-Checker Governance & Audit Hash-Chain:** Maker-Checker segregation of duties (`422`), tamper-evident SHA-256 hash-chained `audit_chain_events` protected by PostgreSQL mutation triggers + `/verify-integrity`, RFC 9457 `ProblemDetail` responses with `X-Correlation-Id`, fail-closed HS256 JWT & opt-in CORS security, and a 4-tab **Ops & Audit Command Center**
-- **Verified Quality & Deployment:** **63 automated non-Docker tests** (`21` suites) + **10 Testcontainers integration suites** (`PostgreSQL 16 pgvector`, Flyway `V1`–`V10`, Kafka KRaft), `ADR-0001`–`ADR-0005`, hardened multi-stage `Dockerfile`, and green GitHub Actions CI
+- **Double-Entry `BIGINT` (`paise`) Core & Concurrency:** single-currency integer minor-unit accounting in PostgreSQL 16 with deferred `CONSTRAINT TRIGGER` zero-sum & currency consistency invariants (`SUM(DEBIT) == SUM(CREDIT)`, `V11`), `V13` immutability triggers, canonical ascending UUID `FOR UPDATE` row locking (deadlock-free under 100 concurrent threads), authenticated two-step `REVERSAL` journals (`V15`), and SHA-256 payload-bound `Idempotency-Key` enforcement (`409 Conflict` on payload drift)
+- **Transactional Outbox (`SKIP LOCKED`) & DLQ Replay:** atomic DB outbox with conditional `OutboxRelayScheduler` + `FOR UPDATE SKIP LOCKED` relay (`OutboxRelayWorker`), Kafka (`acks=all`) publishing / in-memory fallback, idempotent inbox consumer deduplication (`V7`), poison-pill isolation (`MAX_ATTEMPTS = 5`), and audited `ADMIN` dead-letter queue replay
+- **3-Pass CSV Reconciliation & PII-Redacted RAG Triage:** sequential Pass 1 exact (`1.0000`), Pass 2 fee-adjusted tolerance (`<= 200 bps + 200p`, `0.9500`), and Pass 3 exact-amount delimited narration within `±48h` (`0.8500`) settlement matching (`5,000`-row CSV / `1,000`-item JSON caps, `file_sha256` dedup, formula-injection guard blocking `=`, `+`, `@`, `\t`, `\r`, `V12` single-claim uniqueness), PII redaction (`PiiRedactor`) across prompts, 4 read-only `@Tool` methods, and `pgvector` HNSW cosine memory, plus deterministic Java guardrails (`>= 0.7000` confidence, variance cap, active configured fee/clearing/suspense account codes with `WRITE_OFF_VARIANCE` blocked, `> ₹5,000` senior-approval gate, non-blank rationale; **25/25 eval cases contained** with mocked/spied model client)
+- **Four-Eyes Maker-Checker Governance & Keyed Audit Chain:** Maker-Checker segregation of duties (`422`), `SENIOR_CHECKER` gate for high-value approvals/reversals, `V16` `SUPERSEDED` status on reversed adjustments, keyed **HMAC-SHA256** hash-chained `audit_chain_events` protected by `V11` mutation/truncate triggers + 500-row paged `/verify-integrity`, RFC 9457 `ProblemDetail` responses with `X-Correlation-Id`, distinct fail-closed HS256 JWT & audit HMAC secrets + CSP-hardened UI, and a 4-tab **Ops & Audit Command Center**
+- **Verified Quality & Deployment:** **142 non-Docker tests** (`41` classes) + **19 Testcontainers integration tests** (`11` `*IT` classes, **161 total tests** across `52` classes exercising `PostgreSQL 16 pgvector`, Flyway `V1`–`V16`, Kafka KRaft), `ADR-0001`–`ADR-0005`, hardened multi-stage `Dockerfile`, and green GitHub Actions CI
 
 **Skills used:**
 [![Java 21](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard)
-[![Spring Boot 3.4](https://img.shields.io/badge/Spring_Boot_3.4-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/pom.xml)
+[![Spring Boot 4.2](https://img.shields.io/badge/Spring_Boot_4.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/pom.xml)
 [![Spring Modulith](https://img.shields.io/badge/Spring_Modulith-6DB33F?style=flat-square&logo=spring&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/ARCHITECTURE.md)
 [![PostgreSQL 16 + pgvector](https://img.shields.io/badge/PostgreSQL_16_%2B_pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/tree/main/src/main/resources/db/migration)
 [![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard/tree/main/src/main/resources/db/migration)
@@ -110,15 +110,15 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 
 1. Ingestion validates `Idempotency-Key` SHA-256 hashes and posts zero-sum `BIGINT` paise journals under ascending UUID row locks + deferred DB balance triggers
 2. `FOR UPDATE SKIP LOCKED` relay publishes `outbox_events` to Kafka (`acks=all`) while `DEAD_LETTER` events remain replayable by `ADMIN`
-3. Settlement CSV uploads run Pass 1 (exact), Pass 2 (MDR + GST fee tolerance), and Pass 3 (fuzzy narration window), blocking formula-injection prefixes and classifying breaks
-4. Triage redacts PII, retrieves `pgvector` HNSW precedents, and runs 5 deterministic policy guardrails before allowing Maker submission
-5. A distinct Checker signs off (`OPS_CHECKER`), atomically posting the `ADJUSTMENT` journal and sealing every step in a SHA-256 hash-chained audit trail
+3. Settlement CSV uploads run Pass 1 (exact), Pass 2 (`<= 200 bps + 200p` fee tolerance), and Pass 3 (exact-amount delimited narration within `±48h`), blocking formula-injection prefixes and classifying breaks
+4. Triage redacts PII, retrieves `pgvector` HNSW precedents, and runs deterministic Java policy guardrails (confidence `>= 0.70`, variance cap, configured debit/credit account codes, `WRITE_OFF_VARIANCE` blocked, `> ₹5k` senior gate, non-blank rationale) before allowing Maker submission
+5. A distinct Checker signs off (`OPS_CHECKER` / `SENIOR_CHECKER`), atomically posting the `ADJUSTMENT` journal and sealing every step in a keyed **HMAC-SHA256** hash-chained audit trail
 
 </details>
 
 ---
 
-### 2. [Hookmend](https://github.com/Yuvaraj-ui132/hookmend): Self-Healing, Replay-Safe Webhook Gateway
+### 2. [Hookmend](https://github.com/Yuvaraj-ui132/hookmend): Self-Healing Webhook Gateway
 
 [![Source Code](https://img.shields.io/badge/Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend)
 [![Architecture Guide](https://img.shields.io/badge/Architecture_Guide-4F46E5?style=for-the-badge&logo=readthedocs&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend/blob/master/docs/ARCHITECTURE.md)
@@ -126,14 +126,14 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 [![Load Benchmarks](https://img.shields.io/badge/Load_Benchmarks-0284C7?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend/blob/master/docs/PERF.md)
 [![CI](https://github.com/Yuvaraj-ui132/hookmend/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuvaraj-ui132/hookmend/actions/workflows/ci.yml)
 
-**The problem:** webhook providers change payload schemas without notice, breaking consumers and dropping events under incident pressure. Hookmend verifies unparsed payloads, absorbs spikes durably, prevents SSRF/NoSQL/prototype abuse, quarantines drift, and replays repaired contracts atomically.
+**The problem:** webhook providers change payload schemas without notice, breaking consumers and dropping events under incident pressure. Hookmend verifies unparsed payloads, absorbs spikes durably, prevents NoSQL/prototype abuse, quarantines drift, and replays repaired contracts atomically.
 
 **Skills and engineering built in Hookmend**
-- **Dual-Adapter Raw-Buffer Verification & Persistence-First Dedup:** Express 5 ingest verifies `github` (`x-hub-signature-256`) and `generic-hmac` (`x-gateway-signature` + `±300s` replay guard) over raw `Buffer`s using `crypto.timingSafeEqual`, persists behind MongoDB 7 compound unique indexes (`E11000`), and recovers stale/unqueued events via `reconcileOnce`
+- **Dual-Adapter Raw-Buffer Verification & Persistence-First Dedup:** Express 5 ingest verifies `github` (`x-hub-signature-256`) and `generic-hmac` (`x-gateway-signature` + `±300s` timestamp window) over raw `Buffer`s using `crypto.timingSafeEqual`, persists behind MongoDB 7 compound unique indexes (`E11000`), and recovers stale/unqueued events via `reconcileOnce`
 - **BullMQ Retries, Quarantine & PII-Redacted AI Schema Proposals:** Redis/BullMQ workers run exponential backoff retries (5 attempts) and dead-letter quarantine, isolate Ajv Draft-07 schema drift by deterministic `driftFingerprint`, compute structural diffs (`redactSchema` strips all payload values/enums/examples), and request optional Google Gemini repair proposals gated by in-memory replay & MongoDB replica-set transaction promotion
-- **Defense-in-Depth Runtime Security:** DNS-pinned `undici.Agent` SSRF protection with `redirect: 'manual'` (`3xx` redirect blocking), optional outgoing `x-hookmend-signature` HMAC signing, NoSQL operator & ReDoS query/body sanitization (`400 INVALID_QUERY`), recursive prototype-pollution key stripping + depth-20 JSON payload limit (`400 INVALID_PAYLOAD`), global security headers, and `15s`/`30s` Slowloris socket timeouts
+- **Defense-in-Depth Runtime Security:** optional outgoing `x-hookmend-signature` HMAC signing, NoSQL operator & ReDoS query/body sanitization (`400 INVALID_QUERY`), recursive prototype-pollution key stripping + depth-20 JSON payload limit (`400 INVALID_PAYLOAD`), global security headers, and `15s`/`30s` Slowloris socket timeouts
 - **Operator Console, Guided Demo & Cloud Packaging:** React 18 + Vite 5 + React Router 7 SPA powered by shared MongoDB ChangeStream SSE (`/api/sse`), split-screen Dummy Money Transfer Demo + inline Repair Inspector (`/demo`), and `512 MB` single-container packaging (`start-cloud.js`, `Dockerfile`, `render.yaml`)
-- **Verified Resilience & Clean Audit Gate:** **401 automated Vitest tests** (`34` files), **7/7 Docker chaos scenarios**, **7,045/7,045 load events delivered (0 dead)** up to 100 RPS, **0 high/critical `npm audit` vulnerabilities**, CI Secret-Pattern Audit Check, and green GitHub Actions CI
+- **Verified Resilience & Clean Audit Gate:** **401 automated Vitest tests** (`34` files), **7/7 Docker chaos scenarios**, **7,045/7,045 load events delivered (0 dead)** up to 100 RPS, **0 high/critical `npm audit` vulnerabilities in production dependencies**, CI Secret-Pattern Audit Check, and green GitHub Actions CI
 
 **Skills used:**
 [![Node.js 20](https://img.shields.io/badge/Node.js_20-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend)
@@ -142,7 +142,6 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 [![Redis + BullMQ](https://img.shields.io/badge/Redis_%2B_BullMQ-DC382D?style=flat-square&logo=redis&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend/tree/master/packages/worker)
 [![React 18 + Vite](https://img.shields.io/badge/React_%2B_Vite-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://github.com/Yuvaraj-ui132/hookmend/tree/master/packages/dashboard)
 [![Google Gemini](https://img.shields.io/badge/Gemini_API-4285F4?style=flat-square&logo=googlegemini&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend/tree/master/packages/worker/src/ai)
-[![SSRF DNS Pinning](https://img.shields.io/badge/DNS--Pinned_SSRF_Defense-0EA5E9?style=flat-square)](https://github.com/Yuvaraj-ui132/hookmend/blob/master/packages/worker/src/delivery.js)
 [![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend)
 
 <details>
@@ -152,7 +151,7 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 2. BullMQ worker validates payload against the active JSON Schema; mismatches transition to `quarantined` and enqueue drift analysis
 3. Drift analyzer computes structural diff (field paths/types only), builds a deterministic baseline schema, and invokes redacted Gemini synthesis if enabled
 4. Operator inspects the diff in the React dashboard (`/demo` or `/proposals`), runs candidate replay against quarantined events in memory, and approves promotion
-5. MongoDB transaction swaps the active schema and marks quarantined events `requeue_pending` for at-least-once delivery via DNS-pinned `undici` (optionally signed with `x-hookmend-signature`)
+5. MongoDB transaction swaps the active schema and marks quarantined events `requeue_pending` for at-least-once delivery (optionally signed with `x-hookmend-signature`)
 
 </details>
 
@@ -162,7 +161,7 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 
 [![Repository](https://img.shields.io/badge/Repository-In_Active_Development-F59E0B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/RaysPay)
 
-**What it bridges:** end-to-end payment checkout orchestration connecting **[Hookmend](https://github.com/Yuvaraj-ui132/hookmend)** (signed webhook ingestion, drift quarantine, and DNS-pinned delivery with `x-hookmend-signature`) directly into **[LedgerGuard](https://github.com/Yuvaraj-ui132/Ledgerguard)** (idempotent `BIGINT` paise double-entry capture, settlement reconciliation, and audit-chained posting).
+**What it bridges:** end-to-end payment checkout orchestration connecting **[Hookmend](https://github.com/Yuvaraj-ui132/hookmend)** (signed webhook ingestion, drift quarantine, and HMAC-signed delivery with `x-hookmend-signature`) directly into **[LedgerGuard](https://github.com/Yuvaraj-ui132/Ledgerguard)** (idempotent `BIGINT` paise double-entry capture, settlement reconciliation, and audit-chained posting).
 
 ---
 
@@ -277,10 +276,10 @@ I build backend systems and applied-AI pipelines in **Java (Spring Boot / Spring
 | Area | Technologies |
 |---|---|
 | **Languages** | Python, JavaScript, SQL, Kotlin, Java, C++, C |
-| **Backend and Queues** | Spring Boot 3.4, Spring Modulith, Apache Kafka, FastAPI, Node.js, Express 5, Starlette, Flask, BullMQ, asyncio, REST APIs, SSE |
-| **Databases and Search** | PostgreSQL 16 (`pgvector`, Flyway), MongoDB 7 (Replica Set / ChangeStreams), Redis, SQLite, Cloud Firestore |
-| **Security and Reliability** | `HMAC-SHA256`, `Ed25519`, Four-Eyes RBAC, `Idempotency-Key`, SHA-256 Audit Chain, NoSQL/ReDoS & Depth Guards, SSRF DNS Pinning, Chaos & Load Testing |
-| **Applied AI** | Spring AI, RAG, Semantic Vector Search, Policy Guardrails, Google Gemini (Structured Output), Zero-PII Prompt Redaction |
+| **Backend and Queues** | Spring Boot 4.2, Spring Modulith, Apache Kafka, FastAPI, Node.js, Express 5, Starlette, Flask, BullMQ, asyncio, REST APIs, SSE |
+| **Databases and Search** | PostgreSQL 16 (`pgvector`, Flyway `V1`–`V16`), MongoDB 7 (Replica Set / ChangeStreams), Redis, SQLite, Cloud Firestore |
+| **Security and Reliability** | `HMAC-SHA256`, `Ed25519`, Four-Eyes RBAC, `Idempotency-Key`, Keyed HMAC-SHA256 Audit Chain, NoSQL/ReDoS & Depth Guards, Chaos & Load Testing |
+| **Applied AI** | Spring AI, RAG, Semantic Vector Search, Policy Guardrails, Google Gemini (Structured Output), PII Prompt & Tool Redaction |
 | **Frontend and Mobile** | React 18, Vite, React Router 7, Android (Jetpack Compose / MVVM / Hilt), PWA, HTML/CSS |
 | **DevOps and Testing** | Docker and Compose, GitHub Actions CI, JUnit 5, Testcontainers, Prometheus, Pytest, Vitest, Git, Linux |
 | **CS Core** | Data Structures and Algorithms, OOP, DBMS, Operating Systems, Computer Networks |
