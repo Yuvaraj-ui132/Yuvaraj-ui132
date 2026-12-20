@@ -62,11 +62,11 @@ flowchart LR
 
 ---
 
-## The parts
+## The parts of Rayspay
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
 **Rays** · payments gateway and bank simulator
 
@@ -82,7 +82,7 @@ flowchart LR
 [![Docs](https://img.shields.io/badge/API_docs-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/Rays/blob/main/docs/API.md)
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
 **LedgerGuard** · double-entry ledger service
 
@@ -98,9 +98,7 @@ flowchart LR
 [![Architecture](https://img.shields.io/badge/Architecture-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/ARCHITECTURE.md)
 
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
 **Hookmend** · webhook gateway
 
@@ -117,7 +115,12 @@ flowchart LR
 [![Release](https://img.shields.io/badge/Release-v1.0.0-7c3aed?style=flat-square)](https://github.com/Yuvaraj-ui132/hookmend/releases/tag/v1.0.0)
 
 </td>
-<td width="50%" valign="top">
+</tr>
+</table>
+
+---
+
+## Also built
 
 **AlgoQuest** · asynchronous code-execution backend
 
@@ -131,10 +134,6 @@ flowchart LR
 
 [![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
 [![Live demo](https://img.shields.io/badge/Live_demo-059669?style=flat-square)](https://algoquest-9aab0.web.app)
-
-</td>
-</tr>
-</table>
 
 ---
 
