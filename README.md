@@ -1,46 +1,128 @@
+<a id="readme-top"></a>
+
+<!-- PROFILE SHIELDS -->
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Yuvaraj Murkunde. Backend engineer: payments, ledgers and reliable webhooks.">
-
-**Final-year B.E. Information Science · KLS Gogte Institute of Technology, Belagavi · Class of 2027**
-
-Open to paid 2027 backend / SDE internships and fresher roles.
-
-[![Email](https://img.shields.io/badge/Email-0b1220?style=flat-square&logo=gmail&logoColor=white)](mailto:yuvarajbmbm@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0b1220?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yuvaraj-murkunde-46a828378)
-[![LeetCode](https://img.shields.io/badge/LeetCode-0b1220?style=flat-square&logo=leetcode&logoColor=white)](https://leetcode.com/u/Yuvaraj1718/)
+[![Open to 2027 Roles][status-shield]][contact-email-url]
+[![Primary Stack][stack-shield]][github-url]
+[![Location][location-shield]][github-url]
+[![LinkedIn][linkedin-shield]][linkedin-url]
+[![LeetCode][leetcode-shield]][leetcode-url]
+[![Email][email-shield]][contact-email-url]
 
 </div>
 
----
+<!-- PROFILE HERO -->
+<br />
+<div align="center">
+  <a href="https://github.com/Yuvaraj-ui132">
+    <img src="assets/banner.svg" width="100%" alt="Yuvaraj Murkunde. Backend engineer: payments, ledgers and reliable webhooks.">
+  </a>
 
-## What I build
+  <p align="center">
+    Final-year B.E. Information Science &middot; KLS Gogte Institute of Technology, Belagavi &middot; Class of 2027
+    <br />
+    Building payment gateways, double-entry ledgers, and replay-safe webhook delivery in Java and Node.js.
+    <br />
+    <br />
+    <a href="#featured-systems"><strong>Featured Systems &raquo;</strong></a>
+    &middot;
+    <a href="#architecture">Architecture</a>
+    &middot;
+    <a href="#how-i-work">How I Work</a>
+    &middot;
+    <a href="#contact">Contact</a>
+    &middot;
+    <a href="https://www.linkedin.com/in/yuvaraj-murkunde-46a828378">LinkedIn</a>
+  </p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-me">About Me</a>
+      <ul>
+        <li><a href="#achievements--streak">Achievements &amp; Streak</a></li>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#featured-systems">Featured Systems</a>
+      <ul>
+        <li><a href="#architecture">Rayspay Platform Architecture</a></li>
+        <li><a href="#the-parts-of-rayspay">The Parts of Rayspay</a></li>
+        <li><a href="#other-projects">Other Projects</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-i-work">How I Work</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</details>
+
+<!-- ABOUT ME -->
+## About Me
 
 I build the backend parts of payment systems: ledgers that always balance, webhook delivery that retries safely, and tests that try to break both.
 
 | Correct money | Reliable delivery | Safe by default |
 |:---|:---|:---|
-| Amounts stored as integer paise, never floats. Database rules reject unbalanced ledger entries. | Transactional outbox, retries with backoff, and dead-letter replay, so events are not lost. | Signed requests (HMAC), blocked unsafe target addresses, code scanning and pinned CI actions in every repo. |
+| Amounts stored as integer paise, never floats. Database rules reject unbalanced ledger entries. | Transactional outbox, retries with backoff, and dead-letter replay, so events are not lost. | Signed requests (HMAC), SSRF blocking, secret-pattern audits in CI, and SHA-pinned GitHub Actions across the payment repos. |
 
 <div align="center">
 
-| 161 | 472 | 129 | 215 |
+| 161 | 496 | 155 | 33 |
 |:---:|:---:|:---:|:---:|
-| **LedgerGuard**<br>tests passing | **Hookmend**<br>tests passing | **Rays**<br>tests passing | **AlgoQuest**<br>tests passing |
+| **LedgerGuard**<br>tests passing | **Hookmend**<br>tests passing | **Rays**<br>tests passing | **Rayspay**<br>CI checks passing |
 
-<sub>Counts are from each repo's latest CI run. AlgoQuest has 30 more skipped.</sub>
+<sub>Verified from latest green CI runs (Dec 24, 2026): LedgerGuard (`161`), Hookmend (`496` across `37` files), Rays (`133` payments + `13` simulator + `9` checkout), Rayspay (`17` dashboard + `4` receiver + `12` E2E) = **`845`** green payment-platform tests/checks. AlgoQuest's last green run (`Oct 18, 2026`) was `215 passed, 30 skipped`; its latest run (`Dec 22, 2026`) failed `1` live Judge0 smoke test (`HTTP 502`, `214 passed, 30 skipped`).</sub>
 
 </div>
 
----
-
-## Featured: Rayspay
-
-**A test-mode payment platform (fake money), modelled on Stripe.** It combines my gateway (Rays), my ledger (LedgerGuard) and my webhook service (Hookmend) with a live dashboard. It runs end to end with three commands.
+### Achievements & Streak
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/Yuvaraj-ui132/RaysPay/main/docs/img/dashboard-overview.png" width="760" alt="Rayspay live dashboard showing payments, ledger balances and verified webhooks">
+
+| 22 days | 325 | 49 | 845 |
+|:---:|:---:|:---:|:---:|
+| **Streak snapshot**<br><sub>Nov 30 – Dec 21, 2026</sub> | **Contributions (past year)**<br><sub>265 commits · 45 active days</sub> | **Pull requests**<br><sub>as of Dec 22, 2026</sub> | **Green payment CI tests**<br><sub>812 core + 33 Rayspay</sub> |
+
 </div>
+
+- **Tagged versions across projects:** `LedgerGuard v1.0.1`, `Hookmend v2.0.0` (latest GitHub Release page: `v1.0.0`), `Rays v0.2.0` (public GHCR images), and `Belagavi_Tourism v1.0.0` (signed Android APK).
+- **13 public repositories** (`12` stars as of Dec 22, 2026) spanning Java / Spring Boot, Node.js / Express, Python / FastAPI, Kotlin Android, and PostgreSQL / MongoDB / Redis.
+- **Full-stack payment platform built solo:** integrated gateway, bank simulator, hosted checkout, double-entry ledger, webhook service, SSE dashboard, and receiver running end to end via Docker Compose.
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=Yuvaraj-ui132&theme=tokyonight&hide_border=true&background=0b1220&ring=0f5f6b&fire=f97316&currStreakLabel=e2e8f0&sideLabels=e2e8f0&dates=94a3b8" alt="GitHub Streak Stats for Yuvaraj-ui132">
+</div>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Built With
+
+| Area | Stack |
+| :--- | :--- |
+| **Languages & Backend** | [![Java 21][java-shield]][java-url] [![Spring Boot][spring-shield]][spring-url] [![Node.js][node-shield]][node-url] [![Express 5][express-shield]][express-url] [![Python][python-shield]][python-url] [![FastAPI][fastapi-shield]][fastapi-url] |
+| **Data, Queues & Frontend** | [![PostgreSQL][postgres-shield]][postgres-url] [![MongoDB][mongo-shield]][mongo-url] [![Redis][redis-shield]][redis-url] [![Kafka][kafka-shield]][kafka-url] [![React 18][react-shield]][react-url] [![Vite 6][vite-shield]][vite-url] |
+| **Delivery & Testing** | [![Docker][docker-shield]][docker-url] [![GitHub Actions][gha-shield]][gha-url] [![Linux][linux-shield]][linux-url] [![Git][git-shield]][git-url] &nbsp;·&nbsp; `JUnit`, `Testcontainers`, `Vitest`, `pytest`, `BullMQ` |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- FEATURED SYSTEMS -->
+## Featured Systems
+
+### Rayspay — Test-Mode Payment Platform
+
+**A test-mode payment platform (fake money), modelled on Stripe.** It combines my gateway (**Rays**), my ledger (**LedgerGuard**), and my webhook service (**Hookmend**) with a live dashboard. It runs end to end with three commands.
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Yuvaraj-ui132/RaysPay/main/docs/img/dashboard-overview.png" width="760" alt="Rayspay live dashboard showing payments, ledger balances and verified webhooks">
+</div>
+
+### Architecture
 
 ```mermaid
 flowchart LR
@@ -51,166 +133,229 @@ flowchart LR
   H -->|signed webhook| W["Merchant webhook endpoint"]
 ```
 
-- Create, capture and refund payments with idempotency keys, integer paise fees and database-enforced state changes.
-- Pick a failure scenario (declined, timeout, late or duplicate callback) and watch the payment recover or fail.
+- Create, capture, and refund payments with idempotency keys, integer paise fees, and database-enforced state changes.
+- Pick a failure scenario (declined, timeout, late, or duplicate callback) and watch the payment recover or fail.
 - Webhooks arrive with verified signatures through an outbox relay.
 
-<img src="https://skillicons.dev/icons?i=java,spring,nodejs,react,postgres,docker&theme=dark" height="34" alt="Java, Spring Boot, Node.js, React, PostgreSQL, Docker">
+[![Code][rayspay-code-shield]][rayspay-url]
+[![Design doc][rayspay-design-shield]][rayspay-design-url]
 
-[![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/RaysPay)
-[![Design doc](https://img.shields.io/badge/Design_doc-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/RaysPay/blob/main/docs/DESIGN.md)
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
----
+### The Parts of Rayspay
 
-## The parts of Rayspay
+#### 1. Rays gateway & hosted checkout (`v0.2.0` · Rayspay Compose pins `v0.1.0`)
+*Stripe-world equivalent: PaymentIntents API + Stripe Checkout*
 
-### 1. Rays gateway (`rays-payments:v0.1.0`)
-*Stripe-world equivalent: PaymentIntents API*
+Built with Java 21, Spring Boot `4.2.1`, PostgreSQL 16, Flyway (`V1`–`V6`), and a React 18 / Vite `6.4.6` hosted checkout page (`services/checkout`).
 
-The core payments service built with Java 21, Spring Boot, PostgreSQL 16 and Flyway. It exposes the `/v1` REST API for creating, confirming, capturing and refunding `INR` payments in integer paise.
+- Manages `rk_test_` merchant API keys, `Idempotency-Key` protection, a database-enforced state machine, and configurable `fee_payer` (`merchant` or `customer`).
+- Ships hosted checkout (strict CSP, zero card-number inputs, sandbox UPI QR page, auto-capture), multi-merchant `/v1/admin/merchants`, and an append-only SHA-256 hash-chained admin audit log.
+- Calls **LedgerGuard** on capture (balanced 3-leg journal with 2% integer fee) and full refund (two-step reversal), and commits every state change to a transactional outbox.
+- Verified with **155 tests passing in CI** (`133` payments + `13` simulator + `9` checkout). Tag `v0.2.0`.
 
-- Manages `rk_test_` merchant API keys, `Idempotency-Key` protection, and a database-enforced payment state machine.
-- Calls **LedgerGuard** on capture (balanced 3-leg journal with 2% integer fee) and full refund (two-step reversal approved by a second service identity).
-- Commits every state change to a transactional outbox table so events are relayed safely to **Hookmend**.
+[![Code][rays-code-shield]][rays-url]
+[![API docs][rays-api-shield]][rays-api-url]
+[![Checkout docs][rays-checkout-shield]][rays-checkout-url]
 
-<img src="https://skillicons.dev/icons?i=java,spring,postgres,docker&theme=dark" height="28" alt="Java, Spring Boot, PostgreSQL, Docker">
-
-[![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/Rays)
-[![API docs](https://img.shields.io/badge/API_docs-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/Rays/blob/main/docs/API.md)
-
-### 2. Rays simulator (`rays-simulator:v0.1.0`)
+#### 2. Rays simulator (`rays-simulator:v0.2.0` · Rayspay Compose pins `v0.1.0`)
 *Stripe-world equivalent: test-mode card network / issuing bank*
 
-A fake issuing bank service built with Node.js 20 and Express 5 inside the Rays repository. It runs on an internal Docker port and receives HMAC-signed authorization requests from **Rays gateway**.
+A fake issuing bank service built with Node.js 20 and Express 5 inside the **Rays** repository. It runs on an internal Docker port and receives HMAC-signed authorization requests from **Rays gateway**.
 
-- Simulates `success`, `insufficient_funds`, `bank_timeout`, `late_callback`, `duplicate_callback`, `out_of_order` and seeded `random` scenarios.
-- Sends HMAC-signed callbacks back to `/internal/processor-events` so the gateway's retry, deduplication and state-machine guards are exercised for real.
+- Simulates `success`, `insufficient_funds`, `bank_timeout`, `late_callback`, `duplicate_callback`, `out_of_order`, and seeded `random` scenarios.
+- Sends HMAC-signed callbacks back to `/internal/processor-events` so the gateway's retry, deduplication, and state-machine guards are exercised for real.
 
-<img src="https://skillicons.dev/icons?i=nodejs,express,docker&theme=dark" height="28" alt="Node.js, Express, Docker">
+[![Code][rays-code-shield]][rays-url]
+[![Simulator docs][rays-sim-shield]][rays-sim-url]
 
-[![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/Rays)
-[![Simulator docs](https://img.shields.io/badge/Simulator_docs-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/Rays/blob/main/docs/SIMULATOR.md)
-
-### 3. LedgerGuard (`ledgerguard:v1.0.1`)
+#### 3. LedgerGuard (`ledgerguard:v1.0.1`)
 *Stripe-world equivalent: internal double-entry money ledger*
 
-An idempotent double-entry core ledger and 3-pass settlement reconciliation engine structured as 8 Spring Modulith bounded contexts (Java 21, Spring Boot 4.2, PostgreSQL 16 + `pgvector`, optional Apache Kafka).
+An idempotent double-entry core ledger and 3-pass settlement reconciliation engine structured as 8 Spring Modulith `2.2.0` bounded contexts (Java 21, Spring Boot `4.2.0`, PostgreSQL 16 + `pgvector`, optional Apache Kafka).
 
-- Enforces `SUM(DEBIT) == SUM(CREDIT)`, single-currency postings and append-only immutability directly with PostgreSQL triggers.
+- Enforces `SUM(DEBIT) == SUM(CREDIT)`, single-currency postings, and append-only immutability directly with PostgreSQL triggers.
 - Requires two distinct identities for adjustments and journal reversals (Maker-Checker / two-step reversal workflow) and seals mutations in a keyed HMAC-SHA256 audit chain.
 - Adds PII-redacted `pgvector` RAG break triage behind deterministic policy guardrails (`25/25` red-team eval containment).
-- Verified with **161 tests across 52 classes**, including 11 Testcontainers integration suites. Release `v1.0.1`.
+- Verified with **161 tests across 52 classes**, including 11 Testcontainers integration suites. Tag `v1.0.1`.
 
-<img src="https://skillicons.dev/icons?i=java,spring,postgres,kafka,docker&theme=dark" height="28" alt="Java, Spring Boot, PostgreSQL, Kafka, Docker">
+[![Code][ledger-code-shield]][ledger-url]
+[![Architecture][ledger-arch-shield]][ledger-arch-url]
+[![AI eval][ledger-eval-shield]][ledger-eval-url]
 
-[![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/Ledgerguard)
-[![Architecture](https://img.shields.io/badge/Architecture-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/ARCHITECTURE.md)
-[![Release](https://img.shields.io/badge/Release-v1.0.1-7c3aed?style=flat-square)](https://github.com/Yuvaraj-ui132/Ledgerguard/releases/tag/v1.0.1)
-
-### 4. Hookmend (`hookmend:v1.0.0`)
+#### 4. Hookmend (`v2.0.0` · Rayspay Compose pins `v1.0.0`)
 *Stripe-world equivalent: webhook delivery system*
 
-A replay-safe, self-healing webhook ingestion and delivery gateway built on Node.js 20, Express 5, MongoDB 7 (`rs0` replica set), Redis 7 / BullMQ and a React 18 operator console.
+A replay-safe, self-healing webhook ingestion and delivery gateway built on Node.js 20, Express 5, MongoDB 7 (`rs0` replica set), Redis 7 / BullMQ, and a React 18 + Vite `6.4.6` operator console.
 
 - Verifies HMAC signatures over raw request bytes with timestamp replay checks, MongoDB-first deduplication (`E11000`), and automatic Redis outage recovery (`reconcileOnce`).
-- Retries deliveries with exponential backoff, isolates exhausted events for dead-letter replay, and blocks unsafe target addresses with DNS-pinned SSRF protection and `redirect: 'manual'`.
-- Quarantines unexpected payload schema drift, drafts PII-redacted repair proposals, replays quarantined events against candidate schemas, and promotes fixes in a transaction.
-- Verified with **472 tests across 36 files**. Release `v1.0.0`.
+- Retries deliveries with exponential backoff, isolates exhausted events for dead-letter replay, blocks unsafe targets with DNS-pinned SSRF protection and `redirect: 'manual'`, and validates schema regexes in linear time (`re2js`).
+- Adds optional **per-source AES-256-GCM outgoing signing secrets** (`OUTGOING_SECRETS_KEY`) in `v2.0.0`, plus chaos (`docs/CHAOS.md`) and load benchmark (`docs/PERF.md`) suites.
+- Verified with **496 tests across 37 files** in CI. Tag `v2.0.0` (latest published GitHub Release page is `v1.0.0`).
 
-<img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,redis,react,docker&theme=dark" height="28" alt="Node.js, Express, MongoDB, Redis, React, Docker">
+[![Code][hookmend-code-shield]][hookmend-url]
+[![Architecture][hookmend-arch-shield]][hookmend-arch-url]
+[![Release v1.0.0][hookmend-release-shield]][hookmend-release-url]
 
-[![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/hookmend)
-[![Architecture](https://img.shields.io/badge/Architecture-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/hookmend/blob/master/docs/ARCHITECTURE.md)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-7c3aed?style=flat-square)](https://github.com/Yuvaraj-ui132/hookmend/releases/tag/v1.0.0)
-
-### 5. Dashboard & merchant receiver (`services/dashboard` · `services/merchant-receiver`)
+#### 5. Dashboard & merchant receiver (`services/dashboard` · `services/merchant-receiver`)
 *Stripe-world equivalent: Stripe Dashboard + your app's webhook endpoint*
 
 Built locally inside the **Rayspay** repository so the entire payment loop is visible and verifiable end to end:
 
 - **Dashboard:** live browser UI over Server-Sent Events showing payments, **LedgerGuard** balances, and verified webhooks while keeping the demo merchant API key strictly server-side behind a strict CSP.
 - **Merchant receiver:** demo webhook endpoint that verifies outgoing **Hookmend** HMAC signatures over raw request bytes and exposes recent events for the dashboard and demo script.
-- Verified in **Rayspay** CI with **16 dashboard tests** (`8` server, `8` client), **4 receiver tests**, and **12 end-to-end checks**.
+- Verified in **Rayspay** CI with **17 dashboard tests** (`2` files), **4 receiver tests**, and **12 end-to-end checks** (`33` total).
 
-<img src="https://skillicons.dev/icons?i=nodejs,react,js,docker&theme=dark" height="28" alt="Node.js, React, JavaScript, Docker">
+[![Dashboard][dashboard-code-shield]][dashboard-url]
+[![Receiver][receiver-code-shield]][receiver-url]
+[![Docs][dashboard-docs-shield]][dashboard-docs-url]
 
-[![Dashboard](https://img.shields.io/badge/Dashboard-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/RaysPay/tree/main/services/dashboard)
-[![Receiver](https://img.shields.io/badge/Merchant_receiver-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/RaysPay/tree/main/services/merchant-receiver)
-[![Docs](https://img.shields.io/badge/Dashboard_docs-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/RaysPay/blob/main/docs/DASHBOARD.md)
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
----
+### Other Projects
 
-## Also built
+- **AlgoQuest** — asynchronous code-execution backend (FastAPI, PostgreSQL `SKIP LOCKED` job queue with lease heartbeats, Judge0 sandboxes across 174 DSA problems). Latest CI run (`Dec 22, 2026`) failed `1` live Judge0 smoke test (`HTTP 502`; `214 passed, 30 skipped`); last green run (`Oct 18, 2026`) passed `215` (`30` skipped).
+  [![Code][algoquest-code-shield]][algoquest-url] [![Local setup][algoquest-setup-shield]][algoquest-setup-url]
+- **Belagavi Smart Tourism** — Android app (`v1.0.0` APK) and web PWA with a FastAPI hybrid RAG guide (`pgvector` + Gemini).
+  [![Live app][belagavi-live-shield]][belagavi-live-url] [![APK v1.0.0][belagavi-apk-shield]][belagavi-apk-url] [![Code][belagavi-code-shield]][belagavi-url]
+- **KeyCockpit** — offline Ed25519 digital car key with an interactive 12-scenario attack simulator.
+  [![Code][keycockpit-code-shield]][keycockpit-url]
+- **SoilAI** — soil compaction and screening web app (Flask, NumPy, Chart.js, Docker).
+  [![Live app][soilai-live-shield]][soilai-live-url] [![Code][soilai-code-shield]][soilai-url]
 
-**AlgoQuest** · asynchronous code-execution backend
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-*Running other people's code must be sandboxed and must not block requests.*
+<!-- HOW I WORK -->
+## How I Work
 
-- Submissions return `202` right away and run in Judge0 sandboxes in the background across 174 curated DSA problems (C, C++17, Java 17, Python 3, JavaScript).
-- A PostgreSQL job queue (`SKIP LOCKED`) with lease heartbeats recovers jobs from crashed workers.
-- Runs locally (localhost + FastAPI / Docker Compose).
+- **Small changes, reviewed via PRs.** `RaysPay` enforces a `protect-main` ruleset with required checks and pull requests; core code repos run CI checks on every push and PR.
+- **Automated security checks.** `RaysPay`, `Rays`, and `hookmend` run CodeQL, Dependabot, secret-pattern checks, and SHA-pinned GitHub Actions; `LedgerGuard` runs secret-pattern checks and SHA-pinned GitHub Actions.
+- **Honest limits.** Each payment repo README includes an explicit "Known Limitations" section explaining what it does not do.
+- **Numbers come from CI.** Test counts above come directly from real CI runs, not estimates.
 
-<img src="https://skillicons.dev/icons?i=python,fastapi,postgres,docker,js&theme=dark" height="28" alt="Python, FastAPI, PostgreSQL, Docker, JavaScript">
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-[![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/AlgoQuest)
-[![Local setup](https://img.shields.io/badge/Run-Localhost_%2F_Docker-0f5f6b?style=flat-square)](https://github.com/Yuvaraj-ui132/AlgoQuest#-getting-started)
+<!-- ROADMAP -->
+## Roadmap
 
----
+- [x] **Rays `v0.2.0`** — hosted checkout page, `fee_payer` (`merchant`/`customer`), multi-merchant admin API, and append-only SHA-256 hash-chained audit log
+- [x] **Hookmend `v2.0.0`** — optional per-source AES-256-GCM outgoing signing secrets and `Vite 6.4.6` upgrade
+- [x] **Rayspay branding & screenshots** — theme-aware logo, favicon, social preview, and refreshed `1600×900` dashboard screenshots
+- [ ] Wire **Rays `v0.2.0`** (including `rays-checkout`) and **Hookmend `v2.0.0`** into **Rayspay** `infra/docker-compose.yml`
+- [ ] Publish GitHub Release notes for `Hookmend v2.0.0`, `Rays v0.2.0`, and `LedgerGuard v1.0.1`
+- [ ] Fix **AlgoQuest** live Judge0 CI smoke test (`HTTP 502`) and pin its GitHub Actions to commit SHAs
+- [ ] Add `codeql.yml` and `.github/dependabot.yml` to **LedgerGuard**
 
-## Achievements & streak
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<div align="center">
+<!-- CONTACT -->
+## Contact
 
-| 22 days | 325 | 49 | 1,009 |
-|:---:|:---:|:---:|:---:|
-| **Current & longest streak**<br><sub>Nov 30 – Dec 21, 2026</sub> | **Contributions (past year)**<br><sub>265 commits · 45 active days</sub> | **Pull requests**<br><sub>reviewed before merge</sub> | **Automated CI tests**<br><sub>977 core + 32 Rayspay</sub> |
+Yuvaraj Murkunde · Belagavi, India
 
-</div>
+* GitHub: [github.com/Yuvaraj-ui132][github-url]
+* Email: [yuvarajbmbm@gmail.com][contact-email-url]
+* LinkedIn: [linkedin.com/in/yuvaraj-murkunde-46a828378][linkedin-url]
+* LeetCode: [leetcode.com/u/Yuvaraj1718][leetcode-url]
 
-- **Shipped 4 versioned releases/tags:** `LedgerGuard v1.0.1`, `Hookmend v1.0.0`, `Rays v0.1.0` (public container images), and `Belagavi_Tourism v1.0.0` (signed Android APK).
-- **Zero-trust CI across repositories:** CodeQL / code scanning, Dependabot, secret scanning, and GitHub Actions pinned to full commit SHAs.
-- **13 public repositories** (`12` stars) spanning Java / Spring Boot, Node.js / Express, Python / FastAPI, Kotlin Android, and PostgreSQL / MongoDB / Redis.
-- **Full-stack payment platform built solo:** integrated gateway, bank simulator, double-entry ledger, webhook service, SSE dashboard, and receiver running end to end via Docker Compose.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<div align="center">
-<img src="https://streak-stats.demolab.com?user=Yuvaraj-ui132&theme=tokyonight&hide_border=true&background=0b1220&ring=0f5f6b&fire=f97316&currStreakLabel=e2e8f0&sideLabels=e2e8f0&dates=94a3b8" alt="GitHub Streak Stats for Yuvaraj-ui132">
-</div>
+<!-- MARKDOWN LINKS & IMAGES -->
+[status-shield]: https://img.shields.io/badge/Open_to-2027_Backend_%2F_SDE_Roles-059669?style=flat-square
+[stack-shield]: https://img.shields.io/badge/Stack-Java_%2F_Spring_%2F_Node.js-0f5f6b?style=flat-square
+[location-shield]: https://img.shields.io/badge/Location-Belagavi%2C_India-0b1220?style=flat-square
+[linkedin-shield]: https://img.shields.io/badge/LinkedIn-0b1220?style=flat-square&logo=linkedin&logoColor=white
+[linkedin-url]: https://www.linkedin.com/in/yuvaraj-murkunde-46a828378
+[leetcode-shield]: https://img.shields.io/badge/LeetCode-0b1220?style=flat-square&logo=leetcode&logoColor=white
+[leetcode-url]: https://leetcode.com/u/Yuvaraj1718/
+[email-shield]: https://img.shields.io/badge/Email-0b1220?style=flat-square&logo=gmail&logoColor=white
+[contact-email-url]: mailto:yuvarajbmbm@gmail.com
+[github-url]: https://github.com/Yuvaraj-ui132
 
-<div align="center">
-<sub>Static numbers verified via GitHub GraphQL API on Dec 22, 2026. Test totals: Hookmend 472, AlgoQuest 215 (+30 skipped), LedgerGuard 161, Rays 129, Rayspay 32 (16 dashboard, 4 receiver, 12 E2E).</sub>
-</div>
+[java-shield]: https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white
+[java-url]: https://openjdk.org/
+[spring-shield]: https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?style=flat-square&logo=springboot&logoColor=white
+[spring-url]: https://spring.io/projects/spring-boot
+[node-shield]: https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white
+[node-url]: https://nodejs.org/
+[express-shield]: https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white
+[express-url]: https://expressjs.com/
+[python-shield]: https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white
+[python-url]: https://www.python.org/
+[fastapi-shield]: https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white
+[fastapi-url]: https://fastapi.tiangolo.com/
+[postgres-shield]: https://img.shields.io/badge/PostgreSQL-16_%2B_pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white
+[postgres-url]: https://www.postgresql.org/
+[mongo-shield]: https://img.shields.io/badge/MongoDB-7_rs0-47A248?style=flat-square&logo=mongodb&logoColor=white
+[mongo-url]: https://www.mongodb.com/
+[redis-shield]: https://img.shields.io/badge/Redis-7_%2F_BullMQ-DC382D?style=flat-square&logo=redis&logoColor=white
+[redis-url]: https://redis.io/
+[kafka-shield]: https://img.shields.io/badge/Apache_Kafka-3.8-231F20?style=flat-square&logo=apachekafka&logoColor=white
+[kafka-url]: https://kafka.apache.org/
+[react-shield]: https://img.shields.io/badge/React-18-20232A?style=flat-square&logo=react&logoColor=61DAFB
+[react-url]: https://react.dev/
+[vite-shield]: https://img.shields.io/badge/Vite-6.4.6-646CFF?style=flat-square&logo=vite&logoColor=white
+[vite-url]: https://vite.dev/
+[docker-shield]: https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white
+[docker-url]: https://www.docker.com/
+[gha-shield]: https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white
+[gha-url]: https://github.com/features/actions
+[linux-shield]: https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black
+[linux-url]: https://www.kernel.org/
+[git-shield]: https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white
+[git-url]: https://git-scm.com/
 
----
+[rayspay-code-shield]: https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white
+[rayspay-url]: https://github.com/Yuvaraj-ui132/RaysPay
+[rayspay-design-shield]: https://img.shields.io/badge/Design_doc-0f5f6b?style=flat-square
+[rayspay-design-url]: https://github.com/Yuvaraj-ui132/RaysPay/blob/main/docs/DESIGN.md
 
-## Skills
+[rays-code-shield]: https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white
+[rays-url]: https://github.com/Yuvaraj-ui132/Rays
+[rays-api-shield]: https://img.shields.io/badge/API_docs-0f5f6b?style=flat-square
+[rays-api-url]: https://github.com/Yuvaraj-ui132/Rays/blob/main/docs/API.md
+[rays-checkout-shield]: https://img.shields.io/badge/Checkout_docs-0f5f6b?style=flat-square
+[rays-checkout-url]: https://github.com/Yuvaraj-ui132/Rays/blob/main/docs/CHECKOUT.md
+[rays-sim-shield]: https://img.shields.io/badge/Simulator_docs-0f5f6b?style=flat-square
+[rays-sim-url]: https://github.com/Yuvaraj-ui132/Rays/blob/main/docs/SIMULATOR.md
 
-| | |
-|:---|:---|
-| **Languages** | <img src="https://skillicons.dev/icons?i=java,python,js&theme=dark" height="32" alt="Java, Python, JavaScript"> &nbsp;SQL |
-| **Backend** | <img src="https://skillicons.dev/icons?i=spring,nodejs,express,fastapi&theme=dark" height="32" alt="Spring Boot, Node.js, Express, FastAPI"> &nbsp;REST APIs |
-| **Data and queues** | <img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,kafka&theme=dark" height="32" alt="PostgreSQL, MongoDB, Redis, Kafka"> &nbsp;BullMQ |
-| **Testing and delivery** | <img src="https://skillicons.dev/icons?i=docker,githubactions,git,linux&theme=dark" height="32" alt="Docker, GitHub Actions, Git, Linux"> &nbsp;JUnit, Testcontainers, Vitest, pytest |
-| **Frontend** | <img src="https://skillicons.dev/icons?i=react&theme=dark" height="32" alt="React"> &nbsp;Vite |
+[ledger-code-shield]: https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white
+[ledger-url]: https://github.com/Yuvaraj-ui132/Ledgerguard
+[ledger-arch-shield]: https://img.shields.io/badge/Architecture-0f5f6b?style=flat-square
+[ledger-arch-url]: https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/ARCHITECTURE.md
+[ledger-eval-shield]: https://img.shields.io/badge/AI_eval-0f5f6b?style=flat-square
+[ledger-eval-url]: https://github.com/Yuvaraj-ui132/Ledgerguard/blob/main/docs/AI_EVAL_SCORECARD.md
 
-## How I work
+[hookmend-code-shield]: https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white
+[hookmend-url]: https://github.com/Yuvaraj-ui132/hookmend
+[hookmend-arch-shield]: https://img.shields.io/badge/Architecture-0f5f6b?style=flat-square
+[hookmend-arch-url]: https://github.com/Yuvaraj-ui132/hookmend/blob/master/docs/ARCHITECTURE.md
+[hookmend-release-shield]: https://img.shields.io/badge/Release-v1.0.0-7c3aed?style=flat-square
+[hookmend-release-url]: https://github.com/Yuvaraj-ui132/hookmend/releases/tag/v1.0.0
 
-- **Small changes, reviewed before merge.** Every repo uses pull requests with required checks.
-- **Security checks on every push.** CodeQL, Dependabot, secret scanning, and GitHub Actions pinned to commit SHAs.
-- **Honest limits.** Rayspay's README has a "Limits" section that says what it does not do.
-- **Numbers come from CI.** Test counts above are from real CI runs, not estimates.
+[dashboard-code-shield]: https://img.shields.io/badge/Dashboard-0b1220?style=flat-square&logo=github&logoColor=white
+[dashboard-url]: https://github.com/Yuvaraj-ui132/RaysPay/tree/main/services/dashboard
+[receiver-code-shield]: https://img.shields.io/badge/Merchant_receiver-0b1220?style=flat-square&logo=github&logoColor=white
+[receiver-url]: https://github.com/Yuvaraj-ui132/RaysPay/tree/main/services/merchant-receiver
+[dashboard-docs-shield]: https://img.shields.io/badge/Dashboard_docs-0f5f6b?style=flat-square
+[dashboard-docs-url]: https://github.com/Yuvaraj-ui132/RaysPay/blob/main/docs/DASHBOARD.md
 
-## Other projects
+[algoquest-code-shield]: https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white
+[algoquest-url]: https://github.com/Yuvaraj-ui132/AlgoQuest
+[algoquest-setup-shield]: https://img.shields.io/badge/Run-Localhost_%2F_Docker-0f5f6b?style=flat-square
+[algoquest-setup-url]: https://github.com/Yuvaraj-ui132/AlgoQuest#-getting-started
 
-- **Belagavi Smart Tourism**: Android app (`v1.0.0` APK) and web PWA with a FastAPI hybrid RAG guide (`pgvector` + Gemini). [![Live app](https://img.shields.io/badge/Live_app-059669?style=flat-square)](https://belagavi-tourism-planner.web.app) [![APK](https://img.shields.io/badge/APK-v1.0.0-7c3aed?style=flat-square)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism/releases/tag/v1.0.0) [![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/Belagavi_Tourism)
-- **KeyCockpit**: offline Ed25519 digital car key with an interactive 12-scenario attack simulator. [![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/KeyCockpit)
-- **SoilAI**: soil compaction and screening web app (Flask, NumPy, Chart.js, Docker). [![Live app](https://img.shields.io/badge/Live_app-059669?style=flat-square)](https://soilai-691b5.web.app/soil-test) [![Code](https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white)](https://github.com/Yuvaraj-ui132/SoilAi)
+[belagavi-live-shield]: https://img.shields.io/badge/Live_app-059669?style=flat-square
+[belagavi-live-url]: https://belagavi-tourism-planner.web.app
+[belagavi-apk-shield]: https://img.shields.io/badge/APK-v1.0.0-7c3aed?style=flat-square
+[belagavi-apk-url]: https://github.com/Yuvaraj-ui132/Belagavi_Tourism/releases/tag/v1.0.0
+[belagavi-code-shield]: https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white
+[belagavi-url]: https://github.com/Yuvaraj-ui132/Belagavi_Tourism
 
----
+[keycockpit-code-shield]: https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white
+[keycockpit-url]: https://github.com/Yuvaraj-ui132/KeyCockpit
 
-<div align="center">
-
-**Currently:** building a hosted checkout page for Rayspay.
-
-Belagavi, India
-
-</div>
+[soilai-live-shield]: https://img.shields.io/badge/Live_app-059669?style=flat-square
+[soilai-live-url]: https://soilai-691b5.web.app/soil-test
+[soilai-code-shield]: https://img.shields.io/badge/Code-0b1220?style=flat-square&logo=github&logoColor=white
+[soilai-url]: https://github.com/Yuvaraj-ui132/SoilAi
